@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+       /* Reset and base styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 50px;
+            background-color: black; /* Header background color */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: none;
+            top: 0;
+            z-index: 1000;
+            height: 170px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        .logo img {
+            width: 140px;
+            margin-right: 10px;
+            border-radius: 70px;
+            background-color: #030303;
+        }    
+        .logo h1 {
+            font-size: 50px;
+            color: rgb(245, 246, 247); /* Logo text in black */
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+
+            color: white; /* Navigation links in white */
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: 0.3s;
+            font-size: 20px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        .header-right button {
+            padding: 8px 15px;
+            border: none;
+            background-color: red; /* Buttons in red */
+            color: white;          /* Button text white */
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+            font-size: 20px;
+        }
+
+        .header-right button:hover {
+            background-color: white; /* Hover: buttons turn white */
+            color: red;              /* Text becomes red */
+            transform: scale(1.05);  /* Slight enlarge */
+        }
+        
+        
+        /* Hamburger menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: #070707;
+        }
+        .wer:hover{
+            background-color: rgb(224, 3, 3);
+           transform: scale(1.1);
+        }    
+        .wea:hover{
+            background-color: rgb(224, 3, 3);
+           transform: scale(1.1);    
+        }
+        .wew:hover{
+            background-color:rgb(224, 3, 3);
+           transform: scale(1.1);     
+        }
+        .weq:hover{
+            background-color: rgb(224, 3, 3);
+           transform: scale(1.1);    
+        }
+        .wet:hover{
+            background-color: rgb(224, 3, 3);
+           transform: scale(1.1);  
+        }
+        /* About section */
+        
+        .container {
+            background: #fff;
+            width: 400px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+        }
+
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #0078ff;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #005fcc;
+        }
+         /* Responsive styling */
+        @media (max-width: 1024px) {
+            header {
+                padding: 10px 20px;
+            }
+            nav ul {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                right: 0;
+                background-color: #fff;
+                width: 200px;
+                border-left: 1px solid #ccc;
+                box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+                display: none;
+            }
+            nav ul.show {
+                display: flex;
+            }
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .banner {
+                font-size: 28px;
+                height: 300px;
+                padding: 0 10px;
+            }
+            .about p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+     <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="/image/logo.png" alt="Clothing Logo">
+            <h1>Monarch</h1>
+        </div>
+        <nav>
+            <div class="hamburger" id="hamburger">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+            <div>
+                <ul>
+                     <li class="wer"><a href="index.html">Home</a></li>
+                     <li class="wea"><a href="about.html">About</a></li>
+                     <li class="wew"><a href="men.html">Men</a></li>
+                     <li class="weq"><a href="women.html">Women</a></li>
+                     <li class="wet"><a href="kids.html">Kids</a></li>
+                </ul>
+                
+            </div>
+        </nav>
+        <div class="header-right">
+            <a href="cart.html">
+                <button>Cart</button>
+            </a>
+            <a href="sign.html">
+                <button>Sign In</button>
+            </a>
+        </div>
+    </header>
+    <br><br>
+            <div class="container">
+                <h2>Sign In</h2>
+        
+                <form>
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+        
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+        
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+        
+                    <button type="submit">Submit</button>
+                </form>
+            </div>
+
+
+</body>
+</html>

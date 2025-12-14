@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+       /* Reset and base styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 50px;
+            background-color: black; /* Header background color */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: none;
+            top: 0;
+            z-index: 1000;
+            height: 170px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        .logo img {
+            width: 140px;
+            margin-right: 10px;
+            border-radius: 70px;
+            background-color: #030303;
+        }    
+        .logo h1 {
+            font-size: 50px;
+            color: rgb(245, 246, 247); /* Logo text in black */
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+
+            color: white; /* Navigation links in white */
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: 0.3s;
+            font-size: 20px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        .header-right button {
+            padding: 8px 15px;
+            border: none;
+            background-color: red; /* Buttons in red */
+            color: white;          /* Button text white */
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+            font-size: 20px;
+        }
+
+        .header-right button:hover {
+            background-color: white; /* Hover: buttons turn white */
+            color: red;              /* Text becomes red */
+            transform: scale(1.05);  /* Slight enlarge */
+        }
+        
+        
+        /* Hamburger menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: #070707;
+        }
+        .wer:hover{
+            background-color: rgb(224, 3, 3);
+           transform: scale(1.1);
+        }    
+        .wea:hover{
+            background-color: rgb(224, 3, 3);
+           transform: scale(1.1);    
+        }
+        .wew:hover{
+            background-color:rgb(224, 3, 3);
+           transform: scale(1.1);     
+        }
+        .weq:hover{
+            background-color: rgb(224, 3, 3);
+           transform: scale(1.1);    
+        }
+        .wet:hover{
+            background-color: rgb(224, 3, 3);
+           transform: scale(1.1);  
+        }
+        .banner {
+            background: url('/image/kids/bana') no-repeat center center/cover;
+            height: 650px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+            font-size: 36px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 50px 120px;
+            background-color: #f3efef;
+        }
+        .product {
+            background-color: #0e0d0d;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .product img {
+            border-radius: 10px;
+            width: auto;
+            height: auto;
+            max-width: 240px;
+            display: block;
+            margin: 0 auto 10px auto;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            header { padding: 10px 20px; }
+            .logo h1 { font-size: 36px; }
+            .products { padding: 30px 12px; gap: 16px; }
+        }
+
+        @media (max-width: 768px) {
+            nav ul { flex-direction: column; position: absolute; top: 70px; right: 0; background-color: #fff; width: 220px; border-left: 1px solid #ccc; box-shadow: -2px 0 5px rgba(0,0,0,0.1); display: none; padding: 12px; }
+            nav ul.show { display: flex; }
+            .hamburger { display: flex; }
+            .logo img { width: 110px; }
+            .logo h1 { font-size: 28px; }
+            .header-right { display: none; }
+            .product { padding: 12px; }
+            .product h3 { font-size: 16px; }
+        }
+
+        @media (max-width: 480px) {
+            .banner { height: 160px; }
+            .product h3 { font-size: 15px; }
+            .product p { font-size: 13px; }
+            .products { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; padding: 20px 10px; }
+        }
+        .product h3 {
+            margin: 10px 0;
+            color: #f1ecec;
+        }
+        .product h4 {
+            color: #f8f7f7;
+            font-size: 14px;
+        }
+        .product button {
+            margin-top: 10px;
+            padding: 8px 15px;
+            border: none;
+            background-color:  red;
+            color: #faf9f9;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .product a :hover{
+            background-color:  rgb(250, 242, 242);/* Hover: buttons turn white */
+            color: rgb(8, 8, 8);              /* Text becomes red */
+            transform: scale(1.05);  /* Slight enlarge */ 
+        }
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        footer .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 10px;
+        }
+        footer .social-icons a {
+            color: #fff;
+            font-size: 24px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        footer .social-icons a:hover {
+            color: #ff4081;
+        }
+     </style>
+</head>
+<body>
+     <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="/image/logo.png" alt="Clothing Logo">
+            <h1>Monarch</h1>
+        </div>
+        <nav>
+            <div class="hamburger" id="hamburger">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+            <div>
+                <ul>
+                     <li class="wer"><a href="index.html">Home</a></li>
+                     <li class="wea"><a href="about.html">About</a></li>
+                     <li class="wew"><a href="men.html">Men</a></li>
+                     <li class="weq"><a href="women.html">Women</a></li>
+                     <li class="wet"><a href="#">Kids</a></li>
+                </ul>
+                
+            </div>
+        </nav>
+        <div class="header-right">
+            <a href="cart.html">
+                <button>Cart</button>
+            </a>
+            <a href="sign.html">
+                <button>Sign In</button>
+            </a>
+        </div>
+    </header> 
+    <div class="banner">
+        Stylish Clothing For Everyone
+        <img src="/image/kids/ban" alt="">
+    </div>
+    <section class="products">
+        <div class="product">
+            <img src="/image/kids/kids1.jfif" alt="Clothing 1">
+            <h3>Shalwar kameez</h3>
+            <h4>Rs:2700</h4>
+            <a href="cart.html">
+                 <button>Add to Cart</button>
+            </a>
+        </div>
+        <br><br>
+        <div class="product">
+            <img src="/image/kids/images9.jfif" alt="Clothing 2">
+            <h3> Causal Shirt</h3>
+            <h4>Rs:1000</h4>
+            <a href="cart.html">
+                 <button>Add to Cart</button>
+            </a>
+        </div>
+        <br><br>
+        <div class="product">
+            <img src="/image/kids/14.jfif" alt="Clothing 3">
+            <h3>Shalwar Kameez</h3>
+            <h4>Rs:2300</h4>
+            <a href="cart.html">
+                 <button>Add to Cart</button>
+            </a>
+        </div>
+        <br><br>
+        <div class="product">
+            <img src="/image/kids/images4.jfif" alt="Clothing 4">
+            <h3>T-Shirt</h3>
+            <h4>Rs:1900</h4>
+            <a href="cart.html">
+                 <button>Add to Cart</button>
+            </a>
+        </div>
+        <br><br>
+        <div class="product">
+            <img src="/image/kids/11.jfif" alt="Clothing 5">
+            <h3>Sport wear</h3>
+            <h4>Rs: 1700</h4>
+            <a href="cart.html">
+                 <button>Add to Cart</button>
+            </a>
+        </div>
+        <br><br>
+        <div class="product">
+            <img src="/image/kids/images5.jfif" alt="Clothing 6">
+            <h3>Pant Shirt</h3>
+            <h4>Rs:2100</h4>
+            <a href="cart.html">
+                 <button>Add to Cart</button>
+            </a>
+        </div>
+        <br><br>
+        <div class="product">
+            <img src="/image/kids/images6.jfif" alt="Clothing 7">
+            <h3>Kids cloth</h3>
+            <h4>Rs: 3200</h4>
+            <a href="cart.html">
+                 <button>Add to Cart</button>
+            </a>
+        </div>
+        <br><br>
+        <div class="product">
+            <img src="/image/kids/13.jfif" alt="Clothing 8">
+            <h3>Shalwar Kameez</h3>
+            <h4>Rs: 3200</h4>
+            <a href="cart.html">
+                 <button>Add to Cart</button>
+            </a>
+        </div>
+        <br><br>
+        <div class="product">
+            <img src="/image/kids/18.jfif" alt="Clothing 9">
+            <h3>Pant Coat</h3>
+            <h4>Rs: 3400</h4>
+            <a href="cart.html">
+                 <button>Add to Cart</button>
+            </a>
+        </div>
+        <br><br>
+        <div class="product">
+            <img src="/image/kids/10.jfif" alt="Clothing 10">
+            <h3>Small-Shirt Pant</h3>
+            <h4>Rs:3300</h4>
+            <a href="cart.html">
+                 <button>Add to Cart</button>
+            </a>
+        </div>
+         <br><br>
+        <div class="product">
+            <img src="/image/kids/images8.jfif" alt="Clothing 11">
+            <h3>Kid cloth</h3>
+            <h4>Rs:3200</h4>
+            <a href="cart.html">
+                 <button>Add to Cart</button>
+            </a>
+        </div>
+        <br><br>
+         <br><br>
+        <div class="product">
+            <img src="/image/kids/19.jfif" alt="Clothing 12">
+            <h3>Pant &Shirt</h3>
+            <h4>Rs:2300</h4>
+            <a href="cart.html">
+                 <button>Add to Cart</button>
+            </a>
+        </div>
+        <br><br>
+         <br><br>
+        <div class="product">
+            <img src="/image/kids/12.jfif" alt="Clothing 13">
+            <h3>Sport wear</h3>
+            <h4>Rs: 2100</h4>
+            <a href="cart.html">
+                 <button>Add to Cart</button>
+            </a>
+        </div>
+        <br><br>
+         <br><br>
+        <div class="product">
+            <img src="/image/kids/17.jfif" alt="Clothing 14">
+            <h3>Trozar &shirt</h3>
+            <h4>Rs: 2600</h4>
+            <a href="cart.html">
+                 <button>Add to Cart</button>
+            </a>
+        </div>
+        <br><br>
+         <br><br>
+        <div class="product">
+            <img src="/image/kids/images2.jfif" alt="Clothing 15">
+            <h3>shalwar kameez</h3>
+            <h4>Rs: 3200</h4>
+            <a href="cart.html">
+                 <button>Add to Cart</button>
+            </a>
+        </div>
+        <br><br>
+         <br><br>
+        <div class="product">
+            <img src="/image/kids/16.jfif" alt="Clothing 16">
+            <h3>Pant & T-Shirt</h3>
+            <h4>Rs: 3400</h4>
+            <a href="cart.html">
+                 <button>Add to Cart</button>
+            </a>
+        </div>
+        <br><br>
+         <br><br>
+        <div class="product">
+            <img src="/image/kids/15.jfif" alt="Clothing 17">
+            <h3>Shalwar kameez</h3>
+            <h4>Rs: 2900</h4>
+            <a href="cart.html">
+                 <button>Add to Cart</button>
+            </a>
+        </div>
+        <br><br>
+    </section>
+    <script>
+        // Hamburger menu toggle for mobile
+        const hamburger = document.getElementById('hamburger');
+        const navList = document.querySelector('nav ul');
+        if (hamburger && navList) {
+            hamburger.addEventListener('click', () => {
+                navList.classList.toggle('show');
+            });
+        }
+                // Add to Cart functionality
+        function addToCart(productName, price, image) {
+            // Get existing cart from localStorage
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // Create product object
+            const product = {
+                id: Date.now(),
+                name: productName,
+                price: price,
+                image: image,
+                quantity: 1,
+                addedAt: new Date().toISOString()
+            };
+            
+            // Add to cart array
+            cart.push(product);
+            
+            // Save to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            
+        }
+
+        // Add click listeners to all "Add to Cart" buttons
+        // Add click listeners to all "Add to Cart" buttons
+            const buttons = document.querySelectorAll('.product button');
+            buttons.forEach((button, index) => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Get product information from parent product div
+                    const productDiv = button.closest('.product');
+                    const productName = productDiv.querySelector('h3').textContent;
+                    const priceText = productDiv.querySelector('h4').textContent;
+                    const price = priceText.replace('Rs:', '').trim();
+                    const imageSrc = productDiv.querySelector('img').src;
+                    
+                    // Add to cart
+                    addToCart(productName, price, imageSrc);
+                    // Navigate to cart page after adding
+                    setTimeout(() => {
+                        window.location.href = 'cart.html';
+                    }, 500);
+                });
+            });
+
+
+    </script>
+    <!-- Footer -->
+    <footer>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-x-twitter"></i></a>
+        </div>
+        <p>&copy; 2025 Monarch Clothing. All rights reserved.</p>
+    </footer>
+
+
+
+
+
+
+
+</body>
+</html>

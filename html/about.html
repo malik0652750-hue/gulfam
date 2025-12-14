@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+         *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 50px;
+            background-color: black; /* Header background color */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: none;
+            top: 0;
+            z-index: 1000;
+            height: 170px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        .logo img {
+            width: 140px;
+            margin-right: 10px;
+            border-radius: 70px;
+        }    
+        .logo h1 {
+            font-size: 50px;
+            color: rgb(245, 246, 247); /* Logo text in black */
+        }
+        nav ul li a {
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+
+            color: white; /* Navigation links in white */
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: 0.3s;
+            font-size: 20px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        .header-right button {
+           padding: 8px 15px;
+           border: none;
+           background-color: red; /* Buttons in red */
+           color: white;          /* Button text white */
+           cursor: pointer;
+           border-radius: 5px;
+           transition: 0.3s;
+           font-size: 20px;
+       }
+       .header-right button:hover {
+           background-color: white; /* Hover: buttons turn white */
+           color: red;              /* Text becomes red */
+           transform: scale(1.05);  /* Slight enlarge */
+       }
+       /* Hamburger menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: #070707;
+        }
+        
+        .wer:hover{
+            background-color: rgb(224, 3, 3);
+           transform: scale(1.1);
+        }    
+        .wea:hover{
+            background-color: rgb(224, 3, 3);
+           transform: scale(1.1);    
+        }
+        .wew:hover{
+            background-color: rgb(224, 3, 3);
+           transform: scale(1.1);     
+        }
+        .weq:hover{
+            background-color: rgb(224, 3, 3); 
+           transform: scale(1.1);    
+        }
+        .wet:hover{
+            background-color: rgb(224, 3, 3); 
+           transform: scale(1.1);  
+        }
+        /* About section */
+        .about {
+            padding: 50px 20px;
+            background-color: #fff;
+            text-align: center;
+        }
+        .about p {
+            max-width: 800px;
+            margin: 20px auto;
+            font-size: 20px;
+            color: #0a0a0a;
+            font-weight: 20px;
+        }
+         /* Responsive styling */
+        @media (max-width: 1024px) {
+            header {
+                padding: 10px 20px;
+            }
+            nav ul {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                right: 0;
+                background-color: #fff;
+                width: 200px;
+                border-left: 1px solid #ccc;
+                box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+                display: none;
+            }
+            nav ul.show {
+                display: flex;
+            }
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .banner {
+                font-size: 28px;
+                height: 300px;
+                padding: 0 10px;
+            }
+            .about p {
+                font-size: 16px;
+            }
+        }
+    </style>      
+</head>
+<body> 
+   <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="/image/logo.png" alt="Clothing Logo">
+            <h1>Monarch</h1>
+        </div>
+        <nav>
+            <div class="hamburger" id="hamburger">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+            <div>
+                <ul>
+                     <li class="wer"><a href="index.html">Home</a></li>
+                     <li class="wea"><a href="about.html">About</a></li>
+                     <li class="wew"><a href="men.html">Men</a></li>
+                     <li class="weq"><a href="women.html">Women</a></li>
+                     <li class="wet"><a href="kids.html">Kids</a></li>
+                </ul>
+                
+            </div>
+        </nav>
+        <div class="header-right">
+            <a href="cart.html">
+                <button>Cart</button>
+            </a>
+            <a href="sign.html">
+                <button>Sign In</button>
+            </a>
+        </div>
+    </header>
+    <section class="about">
+        <h1>About Monarch</h1> 
+        <p>Monarch offers high-quality clothing for men, women, and kids. Our fashion is designed to make you feel confident, stylish, and comfortable. Explore our diverse collection of trendy and classic outfits for every occasion.</p>
+        <h2>The Clothing Industry </h2> 
+        <p>The clothing industry is a major global sector, often overlapping with the fashion industry and the textile industry. It covers the entire lifecycle of a garment.</p>
+        <h2>Key Sectors</h2>
+       <h3>Textile Production:</h3>
+       <p>This is the starting point, where raw materials like natural fibers (cotton, wool, silk, linen) and synthetic fibers (polyester, nylon) are turned into yarn and then into fabric through weaving or knitting.</p>
+       <h3>Fashion Design and Manufacturing: </h3>
+       <p>This involves creating the actual garments. Designers create the styles, and manufacturers cut and sew the fabrics into finished clothes.</p>
+       <h3>Retail: </h3>
+       <p> This is the sale of clothing to consumers through physical stores (boutiques, department stores, mass retailers) and e-commerce platforms.</p>
+       <h3>Trade and Recycling: </h3>
+       <p>The industry also includes the global trade of finished garments and, increasingly, the recycling and resale of used clothes.</p>
+       <h2>Manufacturing Types <h3>Manufacturers often specialize in different models:</h3></h2>
+       <h3>Cut-Make-Trim (CMT): </h3>
+       <p>The brand provides the design, fabric, and patterns, and the manufacturer only handles the cutting, sewing, and trimming.</p>
+       <h3>Full Production Package (FPP): </h3>
+       <p>The manufacturer handles everything from sourcing materials and developing patterns to the final production of the garment.</p>
+       <h2>Types of Clothing (By Function and Style)</h2>
+       <p>Clothing can be categorized in countless ways, but here are some common groupings:</p>
+       <h3>Everyday Wear</h3>
+       <p>Comfortable and practical clothing for daily activities. Example:	Jeans, T-shirts, sweaters, casual dresses.</p>
+       <h3>Formal Wear</h3>
+       <p>Garments for official or special occasions.Example: Suits, tuxedos, evening gowns, cocktail dresses.</p>
+       <h3>Activewear/Sportswear</h3>
+       <p>Clothes designed for exercise, comfort, and performance.Example: Leggings, athletic shorts, moisture-wicking tops, tracksuits.</p>
+
+
+
+
+
+
+
+
+    </section>
+
+</body>
